@@ -1,0 +1,51 @@
+{
+	"info": {
+		"_postman_id": "64103a30-860c-478f-be82-cf7c76ce3934",
+		"name": "nttdata-capacitacion-quarkus",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "10711039"
+	},
+	"item": [
+		{
+			"name": "Send exchanges today",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/exchanges/rate/today?dni=70422528",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"exchanges",
+						"rate",
+						"today"
+					],
+					"query": [
+						{
+							"key": "dni",
+							"value": "70422528"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

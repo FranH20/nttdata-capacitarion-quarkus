@@ -1,0 +1,33 @@
+  version: '3.8'
+
+  services:
+    postgres:
+      image: postgres:15-alpine
+      container_name: exchange-postgres
+      environment:
+        POSTGRES_DB: exchange_db
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: postgres123
+        PGDATA: /var/lib/postgresql/data/pgdata
+      volumes:
+        - postgres_data:/var/lib/postgresql/data
+        - ./init-scripts:/docker-entrypoint-initdb.d
+      ports:
+        - "5432:5432"
+      networks:
+        - exchange-network
+      restart: unless-stopped
+      healthcheck:
+        test: ["CMD-SHELL", "pg_isready -U postgres -d exchange_db"]
+        interval: 10s
+        timeout: 5s
+        retries: 5
+        start_period: 10s
+
+  volumes:
+    postgres_data:
+      driver: local
+
+  networks:
+    exchange-network:
+      driver: bridge
